@@ -1,0 +1,300 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Dokumen penanda admin sistem.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 150 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "Outlet": {
+      "title": "Outlet",
+      "description": "Data master outlet terpisah per lokasi usaha.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerId", "createdAt", "updatedAt"]
+    },
+    "DailyRevenue": {
+      "title": "DailyRevenue",
+      "description": "Laporan pendapatan harian, cover, dan diskon per outlet.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outletId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outlet": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "revenue": { "type": "number" },
+        "cover": { "type": "number" },
+        "discount": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "outletId", "outlet", "date", "revenue", "cover", "discount", "notes", "createdAt", "updatedAt"]
+    },
+    "ExpenseEntry": {
+      "title": "ExpenseEntry",
+      "description": "Pengeluaran Chemical & ATK (Petty Cash Outlet & RO YM) per outlet.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outletId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outlet": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "category": { "type": "string", "enum": ["ATK_OUTLET", "ATK_YM", "CHEMICAL_OUTLET", "CHEMICAL_YM"], "maxLength": 32 },
+        "paymentMethod": { "type": "string", "enum": ["Petty Cash", "RO"], "maxLength": 20 },
+        "itemName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "qty": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "amount": { "type": "number" },
+        "refNumber": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "outletId", "outlet", "date", "category", "paymentMethod", "itemName", "qty", "unit", "amount", "refNumber", "notes", "createdAt", "updatedAt"]
+    },
+    "QualityAssuranceEntry": {
+      "title": "QualityAssuranceEntry",
+      "description": "Penilaian audit Quality Assurance per outlet.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outletId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outlet": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "score": { "type": "number" },
+        "auditArea": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "auditor": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "outletId", "outlet", "date", "score", "auditArea", "auditor", "notes", "createdAt", "updatedAt"]
+    },
+    "LogisticsDeductionEntry": {
+      "title": "LogisticsDeductionEntry",
+      "description": "Pencatatan nilai potongan logistik per outlet.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outletId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outlet": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "itemName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "refNumber": { "type": "string", "maxLength": 64 },
+        "amount": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "outletId", "outlet", "date", "itemName", "category", "refNumber", "amount", "notes", "createdAt", "updatedAt"]
+    },
+    "CityLedgerEntry": {
+      "title": "CityLedgerEntry",
+      "description": "Pencatatan piutang City Ledger perusahaan/klien per outlet.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outletId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outlet": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "companyName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "invoiceNumber": { "type": "string", "maxLength": 64 },
+        "dueDate": { "type": "string", "maxLength": 10 },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Open", "Sebagian", "Lunas"], "maxLength": 16 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "outletId", "outlet", "date", "companyName", "invoiceNumber", "dueDate", "amount", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "SatisfactionEntry": {
+      "title": "SatisfactionEntry",
+      "description": "Input nilai kepuasan tamu (Customer Satisfaction) per outlet.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outletId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outlet": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "score": { "type": "number" },
+        "respondents": { "type": "number" },
+        "source": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "outletId", "outlet", "date", "score", "respondents", "source", "notes", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Data master nama dan jabatan staff per outlet.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outletId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outlet": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["Restaurant Manager", "Restaurant Supervisor", "Restaurant Captain", "Cashier", "Greeter", "Checker", "Server"], "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Aktif", "Nonaktif"], "maxLength": 16 },
+        "joinDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "outletId", "outlet", "name", "role", "status", "joinDate", "notes", "createdAt", "updatedAt"]
+    },
+    "StaffKpiEvaluation": {
+      "title": "StaffKpiEvaluation",
+      "description": "Evaluasi point nilai staff (SOS, Product Knowledge, Preparation, Closing Section) yang mempengaruhi KPI.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outletId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outlet": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "staffId": { "type": "string", "maxLength": 128 },
+        "staffName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "staffRole": { "type": "string", "enum": ["Restaurant Manager", "Restaurant Supervisor", "Restaurant Captain", "Cashier", "Greeter", "Checker", "Server"], "maxLength": 40 },
+        "implementasiSos": { "type": "number" },
+        "productKnowledge": { "type": "number" },
+        "preparation": { "type": "number" },
+        "closingSection": { "type": "number" },
+        "kpiScore": { "type": "number" },
+        "evaluator": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "outletId", "outlet", "date", "staffId", "staffName", "staffRole", "implementasiSos", "productKnowledge", "preparation", "closingSection", "kpiScore", "evaluator", "notes", "createdAt", "updatedAt"]
+    },
+    "OperationalIssue": {
+      "title": "OperationalIssue",
+      "description": "Laporan masalah operasional (External, Guest Comment, Google Review) per outlet.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outletId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outlet": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "category": { "type": "string", "enum": ["External Issue", "Guest Comment Issue", "Google Review Issue"], "maxLength": 32 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "detailIssue": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "chronology": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "analysis": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "actionPlan": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "preventive": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "pic": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Open", "In Progress", "Resolved"], "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "outletId", "outlet", "date", "category", "title", "detailIssue", "chronology", "analysis", "actionPlan", "preventive", "pic", "status", "createdAt", "updatedAt"]
+    },
+    "InspectionItem": {
+      "title": "InspectionItem",
+      "description": "Temuan inspeksi outlet dengan SLA dan URL lampiran foto ringan.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outletId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outlet": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "inputDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "findingItem": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "priority": { "type": "string", "enum": ["URGENT", "CRITICAL", "NO_URGENT"], "maxLength": 16 },
+        "status": { "type": "string", "enum": ["Open", "In Progress", "Complete"], "maxLength": 16 },
+        "pic": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoDataUrl": { "type": "string", "maxLength": 300 },
+        "photoName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "outletId", "outlet", "inputDate", "findingItem", "description", "priority", "status", "pic", "photoDataUrl", "photoName", "createdAt", "updatedAt"]
+    },
+    "WorkingPlanItem": {
+      "title": "WorkingPlanItem",
+      "description": "Agenda kerja mingguan Senin-Minggu per outlet.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outletId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outlet": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "area": { "type": "string", "enum": ["Operasional", "Kitchen", "Service & Bar", "Maintenance & Kebersihan", "Administrasi & Stok"], "maxLength": 40 },
+        "pic": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Planned", "In Progress", "Done", "Tertunda"], "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "outletId", "outlet", "date", "title", "description", "area", "pic", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Daftar UID admin terverifikasi."
+    },
+    "/outlets/{outletId}": {
+      "schema": { "$ref": "#/entities/Outlet" },
+      "description": "Dokumen induk outlet terpisah milik pengguna."
+    },
+    "/outlets/{outletId}/revenues/{revenueId}": {
+      "schema": { "$ref": "#/entities/DailyRevenue" },
+      "description": "Data Daily Revenue terpisah di bawah outlet terkait."
+    },
+    "/outlets/{outletId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseEntry" },
+      "description": "Data Chemical & ATK terpisah di bawah outlet terkait."
+    },
+    "/outlets/{outletId}/qualityAssurances/{qaId}": {
+      "schema": { "$ref": "#/entities/QualityAssuranceEntry" },
+      "description": "Data Quality Assurance terpisah di bawah outlet terkait."
+    },
+    "/outlets/{outletId}/logisticsDeductions/{deductionId}": {
+      "schema": { "$ref": "#/entities/LogisticsDeductionEntry" },
+      "description": "Data Potongan Logistik terpisah di bawah outlet terkait."
+    },
+    "/outlets/{outletId}/cityLedgers/{ledgerId}": {
+      "schema": { "$ref": "#/entities/CityLedgerEntry" },
+      "description": "Data City Ledger terpisah di bawah outlet terkait."
+    },
+    "/outlets/{outletId}/satisfactions/{satisfactionId}": {
+      "schema": { "$ref": "#/entities/SatisfactionEntry" },
+      "description": "Data Customer Satisfaction terpisah di bawah outlet terkait."
+    },
+    "/outlets/{outletId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Data master nama dan jabatan staff terpisah per outlet."
+    },
+    "/outlets/{outletId}/staffKpis/{kpiId}": {
+      "schema": { "$ref": "#/entities/StaffKpiEvaluation" },
+      "description": "Data point nilai KPI staff terpisah per outlet."
+    },
+    "/outlets/{outletId}/issues/{issueId}": {
+      "schema": { "$ref": "#/entities/OperationalIssue" },
+      "description": "Data Operational Issue terpisah di bawah outlet terkait."
+    },
+    "/outlets/{outletId}/inspections/{inspectionId}": {
+      "schema": { "$ref": "#/entities/InspectionItem" },
+      "description": "Data temuan Inspeksi Outlet terpisah di bawah outlet terkait."
+    },
+    "/outlets/{outletId}/workingPlans/{planId}": {
+      "schema": { "$ref": "#/entities/WorkingPlanItem" },
+      "description": "Data agenda Working Plan Senin-Minggu terpisah di bawah outlet terkait."
+    }
+  }
+}

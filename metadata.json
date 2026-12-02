@@ -1,0 +1,6 @@
+{
+  "name": "SajiLedger ERP",
+  "description": "Aplikasi ERP operasional outlet untuk pencatatan Daily Revenue, pengeluaran Chemical & ATK (Petty Cash & RO) beserta rasio terhadap revenue, filter tanggal/bulan/tahun, dan manajemen Operational Issue.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
